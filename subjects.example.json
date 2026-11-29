@@ -1,0 +1,7 @@
+{
+  "subjects": [
+    {"id": "001-001", "enrolment_date": "2026-01-12"},
+    {"id": "001-002", "enrolment_date": "2026-01-15"},
+    {"id": "001-003", "enrolment_date": "2026-01-19"}
+  ]
+}

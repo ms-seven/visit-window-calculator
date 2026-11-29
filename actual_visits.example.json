@@ -1,0 +1,8 @@
+{
+  "visits": [
+    {"subject": "001-001", "visit": "Week 2", "actual_date": "2026-01-26"},
+    {"subject": "001-001", "visit": "Week 4", "actual_date": "2026-02-10"},
+    {"subject": "001-002", "visit": "Week 2", "actual_date": "2026-01-29"},
+    {"subject": "001-003", "visit": "Week 8", "actual_date": "2026-03-22"}
+  ]
+}

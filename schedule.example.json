@@ -1,0 +1,11 @@
+{
+  "study": "SYN-001 (synthetic demo / 合成演示)",
+  "visits": [
+    {"name": "Screening",    "name_zh": "筛选",     "anchor": "enrolment", "day": -7, "window": 3},
+    {"name": "Baseline",     "name_zh": "基线",     "anchor": "enrolment", "day": 0,  "window": 0},
+    {"name": "Week 2",       "name_zh": "第 2 周",  "anchor": "enrolment", "day": 14, "window": 2},
+    {"name": "Week 4",       "name_zh": "第 4 周",  "anchor": "enrolment", "day": 28, "window": 3},
+    {"name": "Week 8",       "name_zh": "第 8 周",  "anchor": "previous",  "day": 28, "window": 3},
+    {"name": "End of Study", "name_zh": "研究结束", "anchor": "previous",  "day": 28, "window": 5}
+  ]
+}

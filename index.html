@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visit Window Calculator — Ms. Seven</title>
+<style>
+:root{--bg:#070b16;--card:rgba(255,255,255,.04);--card-h:rgba(255,255,255,.07);--border:rgba(255,255,255,.09);--text:#e8edf5;--muted:#93a1b8;--green:#3fb950;--emerald:#2ea043;--cyan:#39d0d8;--blue:#58a6ff}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Roboto,Arial,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.bg-grid{position:fixed;inset:0;z-index:-2;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 80%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000,transparent 80%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:-1;opacity:.4;pointer-events:none}.orb.a{width:420px;height:420px;background:#166534;top:-140px;left:-120px}.orb.b{width:360px;height:360px;background:#134e4a;top:40%;right:-140px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+.lang-switch{position:fixed;top:14px;right:18px;z-index:100;display:flex;gap:2px;padding:3px;border-radius:100px;background:rgba(255,255,255,.06);border:1px solid var(--border);backdrop-filter:blur(12px)}
+.lang-switch button{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:750;padding:6px 15px;border-radius:100px;cursor:pointer;transition:.25s}.lang-switch button.active{background:linear-gradient(100deg,var(--green),var(--cyan));color:#04120a}
+header{padding:80px 0 40px;text-align:center}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(57,208,216,.3);background:rgba(57,208,216,.07);padding:6px 14px;border-radius:100px}
+header h1{font-size:clamp(32px,6vw,54px);font-weight:850;letter-spacing:-1px;margin-top:20px}
+header h1 .grad{background:linear-gradient(100deg,var(--green),var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:var(--muted);font-size:16px;max-width:660px;margin:16px auto 0}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.badge{font-size:12px;color:var(--muted);border:1px solid var(--border);background:var(--card);padding:6px 12px;border-radius:8px}.badge b{color:var(--green)}
+section{padding:20px 0 60px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:20px}
+.card h2{font-size:22px;margin-bottom:14px;color:var(--text)}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+@media(max-width:760px){.feat{grid-template-columns:1fr}}
+.feat div{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:16px;font-size:14px;color:var(--muted)}.feat div b{color:var(--cyan);display:block;margin-bottom:4px;font-size:15px}
+pre{background:#050810;border:1px solid var(--border);border-radius:12px;padding:18px;overflow-x:auto;font-family:"SF Mono",Consolas,"Fira Code",monospace;font-size:13px;line-height:1.6;color:#cfe3d4;margin-top:14px}
+pre .c{color:#6b7d90}.cm{color:var(--green)}
+.out{color:#e8edf5}.warn{color:var(--amber,#e3b341)}
+.links{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.links a{padding:11px 20px;border-radius:10px;font-weight:650;font-size:14px;transition:.25s}
+.btn.primary{background:linear-gradient(100deg,var(--emerald),var(--cyan));color:#04120a}.btn.ghost{border:1px solid var(--border);background:var(--card);color:var(--text)}
+.links a:hover{transform:translateY(-3px)}
+footer{border-top:1px solid var(--border);padding:36px 0;text-align:center;color:var(--muted);font-size:13px}footer a{color:var(--green)}
+</style></head>
+<body data-page="calc">
+<div class="bg-grid"></div><div class="orb a"></div><div class="orb b"></div>
+<div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" class="active" onclick="setLang('en')">EN</button><button type="button" data-lang="zh" onclick="setLang('zh')">中文</button></div>
+<header><div class="wrap">
+<span class="kicker">🧮 Python CLI · <span data-i18n="kicker_by">Built by Ms. Seven</span></span>
+<h1><span data-i18n="h1a">Visit Window</span> <span class="grad" data-i18n="h1b">Calculator</span></h1>
+<p data-i18n="subtitle">Turn a protocol visit schedule into subject-level visit windows, with automatic out-of-window detection. Full EN / 中文 output — zero dependencies.</p>
+<div class="badges"><span class="badge"><b>Python 3.8+</b></span><span class="badge"><b>0</b> dependencies</span><span class="badge"><b>8</b> unit tests</span><span class="badge"><b>EN</b> / 中文</span></div>
+</div></header>
+<section><div class="wrap">
+<div class="card">
+<h2 data-i18n="why_h">The problem / 解决的问题</h2>
+<p style="color:var(--muted);font-size:15px" data-i18n="why_p">Every protocol defines visit windows ("Week 4 ± 3 days"). Multiply by 50 subjects × 10 visits and you have 500 windows to track manually. Miss one and you have a protocol deviation to explain at monitoring. This tool calculates all windows and flags out-of-window visits — in English or Chinese.</p>
+<div class="feat">
+<div><b data-i18n="f1h">Protocol-driven</b><span data-i18n="f1p">Define each visit once in a JSON schedule (anchor, target day, ± tolerance).</span></div>
+<div><b data-i18n="f2h">Bilingual output</b><span data-i18n="f2p">--lang en|zh switches report headers, statuses, warnings and CSV columns.</span></div>
+<div><b data-i18n="f3h">Out-of-window detection</b><span data-i18n="f3p">Compare actual visit dates against the allowed window and flag violations.</span></div>
+<div><b data-i18n="f4h">Zero dependencies</b><span data-i18n="f4p">Standard library only; CSV export with bilingual headers.</span></div>
+</div>
+</div>
+<div class="card">
+<h2 data-i18n="use_h">Quick start / 快速开始</h2>
+<pre><span class="c" data-i18n="c1"># 1. English demo</span>
+python3 calculator.py --demo
+
+<span class="c" data-i18n="c2"># 2. 中文演示</span>
+python3 calculator.py --demo --lang zh
+
+<span class="c" data-i18n="c3"># 3. Your own files, Chinese output / 自己的文件，中文输出</span>
+python3 calculator.py --schedule s.json --subjects p.json \
+  --actuals a.json --lang zh</pre>
+</div>
+<div class="card">
+<h2 data-i18n="out_h">Sample output (中文) / 输出示例</h2>
+<pre class="out">访视窗口核查 — SYN-001 (synthetic demo / 合成演示)
+==============================================================
+受试者   访视     窗口                      实际日期   状态
+--------------------------------------------------------------
+001-003  第 8 周   2026-03-13 → 2026-03-19  2026-03-22  <span class="warn">超窗 (+3d)</span>
+--------------------------------------------------------------
+⚠  检测到 1 次超窗访视——如确认属实，请按方案偏离记录。</pre>
+<div class="links"><a href="https://github.com/ms-seven/visit-window-calculator" class="btn primary" data-i18n="repo">View source on GitHub →</a><a href="https://ms-seven.github.io" class="btn ghost" data-i18n="site">Personal Site</a></div>
+</div>
+</div></section>
+<footer><div class="wrap"><span data-i18n="foot">Built with dedication to subject safety and data integrity.</span> · <a href="https://github.com/ms-seven">@ms-seven</a></div></footer>
+<script>
+var I18N={
+ en:{kicker_by:"Built by Ms. Seven",h1a:"Visit Window",h1b:"Calculator",subtitle:"Turn a protocol visit schedule into subject-level visit windows, with automatic out-of-window detection. Full EN / 中文 output — zero dependencies.",why_h:"The problem",why_p:"Every protocol defines visit windows (\"Week 4 ± 3 days\"). Multiply by 50 subjects × 10 visits and you have 500 windows to track manually. Miss one and you have a protocol deviation to explain at monitoring. This tool calculates all windows and flags out-of-window visits — in English or Chinese.",f1h:"Protocol-driven",f1p:"Define each visit once in a JSON schedule (anchor, target day, ± tolerance).",f2h:"Bilingual output",f2p:"--lang en|zh switches report headers, statuses, warnings and CSV columns.",f3h:"Out-of-window detection",f3p:"Compare actual visit dates against the allowed window and flag violations.",f4h:"Zero dependencies",f4p:"Standard library only; CSV export with bilingual headers.",use_h:"Quick start",c1:"# 1. English demo",c2:"# 2. Chinese demo",c3:"# 3. Your own files, Chinese output",out_h:"Sample output (中文)",repo:"View source on GitHub →",site:"Personal Site",foot:"Built with dedication to subject safety and data integrity."},
+ zh:{kicker_by:"77 制作",h1a:"访视窗口",h1b:"计算器",subtitle:"把方案访视日程转换为受试者级别的访视窗口，自动检测超窗访视。完整支持中英文输出——零依赖。",why_h:"解决的问题",why_p:"每份方案都定义了访视窗口（\"第 4 周 ± 3 天\"）。乘以 50 例受试者 × 10 次访视，就是 500 个窗口要手工追踪。漏掉一个，监查时就得解释一项方案偏离。本工具计算所有窗口并标记超窗访视——支持英文或中文。",f1h:"方案驱动",f1p:"在 JSON 日程中定义每次访视（锚点、目标日、± 容差）。",f2h:"双语输出",f2p:"--lang en|zh 切换报告表头、状态、警告与 CSV 列名。",f3h:"超窗检测",f3p:"将实际访视日期与允许窗口比对，标记违规。",f4h:"零依赖",f4p:"仅标准库；CSV 导出含双语表头。",use_h:"快速开始",c1:"# 1. 英文演示",c2:"# 2. 中文演示",c3:"# 3. 使用自己的文件，中文输出",out_h:"输出示例（中文）",repo:"在 GitHub 查看源码 →",site:"个人站点",foot:"致力于受试者安全与数据完整性。"}
+};
+var PAGE=document.body.getAttribute('data-page')||'calc';
+function setLang(l){if(l!=='en'&&l!=='zh')l='en';localStorage.setItem('calc-lang',l);document.documentElement.setAttribute('lang',l==='zh'?'zh-CN':'en');document.querySelectorAll('.lang-switch button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-lang')===l)});var d=I18N[l];document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k]!==undefined)el.textContent=d[k]})}
+setLang(localStorage.getItem('calc-lang')||'en');
+</script>
+</body></html>
