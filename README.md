@@ -1,7 +1,7 @@
 <div align="center">
 
-<a href="README_CN.md"><img src="https://img.shields.io/badge/中文-Chinese-e74c3c?style=for-the-badge" alt="中文" /></a>
-<img src="https://img.shields.io/badge/EN-English-2ea043?style=for-the-badge" alt="English" />
+<a href="https://github.com/ms-seven/visit-window-calculator/blob/main/README_CN.md"><img src="https://img.shields.io/badge/中文-Chinese-e74c3c?style=for-the-badge" alt="中文" /></a>
+<a href="https://github.com/ms-seven/visit-window-calculator/blob/main/README.md"><img src="https://img.shields.io/badge/EN-English-2ea043?style=for-the-badge" alt="English" /></a>
 
 # Visit Window Calculator
 
